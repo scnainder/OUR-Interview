@@ -1,6 +1,6 @@
 import { caraMemilihHtml } from './cara-memilih'
 import { kalenderList } from './kalender'
-import { slotTerakhir, absenUrl } from './slot-terakhir'
+import { slotTerakhir, slotList, absenUrl } from './slot-terakhir'
 
 function SlotTerakhir() {
   const t = slotTerakhir
@@ -19,23 +19,23 @@ function SlotTerakhir() {
       </section>
       <section className="py-10 md:py-20 bg-white">
         <div className="mx-auto px-5 sm:px-6 max-w-3xl space-y-8">
-          <div className="bg-blue-50 border-l-4 border-blue-700 rounded-lg p-5 md:p-8 space-y-4">
-            <p className="text-base md:text-lg text-gray-800">Silahkan hadir pada interview di tanggal:</p>
-            <p className="text-sm font-bold text-blue-700 tracking-wide">INTERVIEW/WAWANCARA</p>
-            <p className="text-2xl md:text-4xl font-bold text-gray-900 leading-snug">{t.tanggal}</p>
-            <p className="text-xl md:text-2xl font-semibold text-gray-900">Jam : {t.jam}</p>
-            <div>
-              <p className="text-sm text-gray-600 mb-2">GOOGLE MEET (hanya perlu mengunjungi tautan ini):</p>
+          <p className="text-base md:text-lg text-gray-800">Silahkan hadir pada interview di salah satu tanggal berikut:</p>
+          {slotList.map((s) => (
+            <div key={s.tanggal} className="bg-blue-50 border-l-4 border-blue-700 rounded-lg p-5 md:p-8 space-y-3">
+              <p className="text-sm font-bold text-blue-700 tracking-wide">INTERVIEW/WAWANCARA</p>
+              <p className="text-2xl md:text-3xl font-bold text-gray-900 leading-snug">{s.tanggal}</p>
+              <p className="text-xl md:text-2xl font-semibold text-gray-900">Jam : {s.jam}</p>
+              <p className="text-sm text-gray-600 break-all">Google Meet: {s.meet}</p>
               <a
-                href={'https://' + t.meet}
+                href={absenUrl(s)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center px-6 py-4 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-lg break-all"
+                className="block text-center px-6 py-4 min-h-[48px] bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg"
               >
-                {t.meet}
+                Absen &amp; Ikuti Interview {s.tanggal.split(',')[1].trim().replace(' Desember 2026', ' Des')} →
               </a>
             </div>
-          </div>
+          ))}
 
           <div className="bg-red-50 border-2 border-red-300 rounded-xl p-5 md:p-8">
             <p className="text-lg md:text-xl font-bold text-red-700 leading-snug">
@@ -46,19 +46,6 @@ function SlotTerakhir() {
           <p className="text-base md:text-lg leading-relaxed text-gray-800">
             Sebelum INTERVIEW, Anda harus memahami apa itu OUR BLOOMING ACADEMY. Anda bisa melihat Instagram kami, terutama bagian yang di-pin/highlight.
           </p>
-
-          <div className="space-y-3">
-            <p className="text-base md:text-lg font-bold text-gray-900">Anda harus absen di sini:</p>
-            <a
-              href={absenUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center px-6 py-4 min-h-[48px] bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg"
-            >
-              Isi Absen Kehadiran →
-            </a>
-            <p className="text-sm text-gray-500">Tanggal, jam, dan tautan Google Meet sudah terisi otomatis di formulir.</p>
-          </div>
         </div>
       </section>
     </>
