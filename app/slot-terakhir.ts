@@ -1,7 +1,7 @@
 // MODE SEMENTARA: "Slot Interview Terakhir".
 // Ubah AKTIF ke false untuk mengembalikan halaman ke tampilan semula (kalender koordinator).
 export const slotTerakhir = {
-  AKTIF: true,
+  AKTIF: false,
   program: 'Program Layanan Makanan OUR BLOOMING ACADEMY',
   instagram: 'https://www.instagram.com/',
 }
