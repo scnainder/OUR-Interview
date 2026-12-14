@@ -84,16 +84,6 @@ export default function Home() {
       {/* Main Content Wrapper */}
       <section className="py-10 md:py-24 bg-white">
         <div className="mx-auto px-5 sm:px-6 max-w-4xl">
-          {/* Extension notice */}
-          <div className="mb-8 md:mb-12 bg-amber-50 border-2 border-amber-300 rounded-xl p-5 md:p-8">
-            <p className="font-bold text-amber-900 text-lg md:text-xl leading-snug mb-2">
-              📢 Interview Diperpanjang
-            </p>
-            <p className="text-base md:text-lg leading-relaxed text-gray-800">
-              Karena banyaknya peminat, maka interview kami perpanjang untuk pendaftaran bidang <span className="font-bold">Layanan Makanan</span>.
-            </p>
-          </div>
-
           {/* Introduction */}
           <div className="mb-10 md:mb-20">
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-8 leading-snug">
