@@ -3,7 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'OUR Blooming Academy - Interview Perawat Lansia',
-  description: 'Pendaftaran Perawat Lansia diperpanjang. Pesan interview mulai 18 November di OUR Blooming Academy.',
+  description: 'Pesan jadwal interview Perawat Lansia di OUR Blooming Academy.',
   keywords: 'interview, jadwal, OUR, Blooming Academy, Kaigo',
 }
 
